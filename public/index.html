@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Linko ile video bağlantılarını tek bir yerde düzenle. Basit, hızlı ve ücretsiz bağlantı aracı.">
+  <title>Linko — Videoların tek yerde</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Linko ana sayfa">
+      <span class="brand-mark">L</span><span>linko<span class="brand-dot">.</span></span>
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="#nasil-calisir">Nasıl çalışır?</a>
+      <a href="#destek">Desteklenen platformlar</a>
+    </nav>
+    <a class="top-cta" href="#basla">Hemen dene <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="basla">
+      <div class="eyebrow"><span class="pulse"></span> TÜM BAĞLANTILARIN TEK ADRESİ</div>
+      <h1>Video bağlantını<br><span>tek yere bırak.</span></h1>
+      <p class="hero-copy">Linkini yapıştır, hangi platformdan geldiğini hemen anlayalım. Sade, hızlı ve gereksiz adımlar olmadan.</p>
+
+      <form class="link-card" id="link-form">
+        <label class="sr-only" for="video-url">Video bağlantısı</label>
+        <div class="input-wrap">
+          <span class="link-icon">↗</span>
+          <input id="video-url" name="url" type="url" placeholder="Video bağlantısını buraya yapıştır..." autocomplete="url" required>
+          <button type="button" class="paste-btn" id="paste-btn" title="Panodan yapıştır">Yapıştır</button>
+        </div>
+        <button class="submit-btn" type="submit">Bağlantıyı kontrol et <span>→</span></button>
+        <p class="privacy-note"><span>✦</span> Bağlantı kontrolü tarayıcında yapılır. Hesap bilgisi istemeyiz.</p>
+      </form>
+
+      <div class="result-card" id="result-card" hidden aria-live="polite">
+        <div class="result-icon" id="result-icon">✓</div>
+        <div class="result-copy">
+          <strong id="result-title">Bağlantı algılandı</strong>
+          <span id="result-message"></span>
+        </div>
+        <button type="button" class="clear-btn" id="clear-btn" aria-label="Temizle">×</button>
+      </div>
+
+      <div class="platforms" id="destek">
+        <span class="platforms-label">POPÜLER PLATFORMLAR</span>
+        <div class="platform-list">
+          <span class="platform"><b class="yt">▶</b> YouTube</span>
+          <span class="platform"><b class="ig">◎</b> Instagram</span>
+          <span class="platform"><b class="tt">♪</b> TikTok</span>
+          <span class="platform"><b class="xbrand">𝕏</b> X</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-strip" id="nasil-calisir">
+      <article class="feature">
+        <div class="feature-icon purple">⌁</div>
+        <h3>Tek bağlantı</h3>
+        <p>Bağlantını tek bir alana yapıştır. Platformu otomatik tanıyalım.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon blue">⚡</div>
+        <h3>Basit deneyim</h3>
+        <p>Karışık sayfalar, sahte butonlar ve gereksiz yönlendirmeler yok.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon green">♡</div>
+        <h3>Güvenli yaklaşım</h3>
+        <p>Yalnızca erişim ve indirme iznin olan içerikler için işlem yap.</p>
+      </article>
+    </section>
+
+    <section class="notice">
+      <div class="notice-symbol">i</div>
+      <div><strong>İçerik haklarına saygı</strong><p>Linko şu an ilk arayüz sürümüdür. Bu sürüm bağlantıyı tanır; henüz video dosyası indirmez. İndirme özellikleri, platformların izin verdiği yöntemlerle ve içerik sahibinin hakları gözetilerek eklenecektir.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="/"><span class="brand-mark">L</span><span>linko<span class="brand-dot">.</span></span></a>
+    <span>© <span id="year"></span> Linko. Basit olsun.</span>
+    <div><a href="/privacy.html">Gizlilik</a><a href="mailto:hello@example.com">İletişim</a></div>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
