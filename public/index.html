@@ -1,97 +1,45 @@
 <!doctype html>
 <html lang="tr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <meta name="description" content="Linko ile video bağlantılarını tek bir yerde düzenle. Basit, hızlı ve ücretsiz bağlantı aracı.">
-  <title>Linko — Videoların tek yerde</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Linko — izinli video ve medya bağlantılarını tek yerde yönet.">
+<title>Linko — Medyan tek yerde</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="/" aria-label="Linko ana sayfa">
-      <span class="brand-mark">L</span><span>linko<span class="brand-dot">.</span></span>
-    </a>
-    <nav aria-label="Ana menü">
-      <a href="#nasil-calisir">Nasıl çalışır?</a>
-      <a href="#destek">Desteklenen platformlar</a>
-    </nav>
-    <a class="top-cta" href="#basla">Hemen dene <span>↗</span></a>
-  </header>
-
-  <main>
-    <section class="hero" id="basla">
-      <div class="eyebrow"><span class="pulse"></span> TÜM BAĞLANTILARIN TEK ADRESİ</div>
-      <h1>Video bağlantını<br><span>tek yere bırak.</span></h1>
-      <p class="hero-copy">Linkini yapıştır, hangi platformdan geldiğini hemen anlayalım. Sade, hızlı ve gereksiz adımlar olmadan.</p>
-
-      <form class="link-card" id="link-form">
-        <label class="sr-only" for="video-url">Video bağlantısı</label>
-        <div class="input-wrap">
-          <span class="link-icon">↗</span>
-          <input id="video-url" name="url" type="url" placeholder="Video bağlantısını buraya yapıştır..." autocomplete="url" required>
-          <button type="button" class="paste-btn" id="paste-btn" title="Panodan yapıştır">Yapıştır</button>
-        </div>
-        <button class="submit-btn" type="submit">Bağlantıyı kontrol et <span>→</span></button>
-        <p class="privacy-note"><span>✦</span> Bağlantı kontrolü tarayıcında yapılır. Hesap bilgisi istemeyiz.</p>
-      </form>
-
-      <div class="result-card" id="result-card" hidden aria-live="polite">
-        <div class="result-icon" id="result-icon">✓</div>
-        <div class="result-copy">
-          <strong id="result-title">Bağlantı algılandı</strong>
-          <span id="result-message"></span>
-        </div>
-        <button type="button" class="clear-btn" id="clear-btn" aria-label="Temizle">×</button>
-      </div>
-
-      <div class="platforms" id="destek">
-        <span class="platforms-label">POPÜLER PLATFORMLAR</span>
-        <div class="platform-list">
-          <span class="platform"><b class="yt">▶</b> YouTube</span>
-          <span class="platform"><b class="ig">◎</b> Instagram</span>
-          <span class="platform"><b class="tt">♪</b> TikTok</span>
-          <span class="platform"><b class="xbrand">𝕏</b> X</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="feature-strip" id="nasil-calisir">
-      <article class="feature">
-        <div class="feature-icon purple">⌁</div>
-        <h3>Tek bağlantı</h3>
-        <p>Bağlantını tek bir alana yapıştır. Platformu otomatik tanıyalım.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-icon blue">⚡</div>
-        <h3>Basit deneyim</h3>
-        <p>Karışık sayfalar, sahte butonlar ve gereksiz yönlendirmeler yok.</p>
-      </article>
-      <article class="feature">
-        <div class="feature-icon green">♡</div>
-        <h3>Güvenli yaklaşım</h3>
-        <p>Yalnızca erişim ve indirme iznin olan içerikler için işlem yap.</p>
-      </article>
-    </section>
-
-    <section class="notice">
-      <div class="notice-symbol">i</div>
-      <div><strong>İçerik haklarına saygı</strong><p>Linko şu an ilk arayüz sürümüdür. Bu sürüm bağlantıyı tanır; henüz video dosyası indirmez. İndirme özellikleri, platformların izin verdiği yöntemlerle ve içerik sahibinin hakları gözetilerek eklenecektir.</p></div>
-    </section>
-  </main>
-
-  <footer>
-    <a class="brand footer-brand" href="/"><span class="brand-mark">L</span><span>linko<span class="brand-dot">.</span></span></a>
-    <span>© <span id="year"></span> Linko. Basit olsun.</span>
-    <div><a href="/privacy.html">Gizlilik</a><a href="mailto:hello@example.com">İletişim</a></div>
-  </footer>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header class="nav wrap">
+ <a class="logo" href="/"><span class="logo-icon">L</span>linko<span class="dot">.</span></a>
+ <nav><a href="#how">Nasıl çalışır?</a><a href="#supported">Destek</a></nav>
+ <a class="nav-button" href="#tool">Hemen dene <span>↗</span></a>
+</header>
+<main>
+<section class="hero wrap" id="tool">
+ <div class="eyebrow"><i></i> MEDYA BAĞLANTILARININ TEK ADRESİ</div>
+ <h1>Medyanı<br><span>tek yere bırak.</span></h1>
+ <p class="lead">İndirme iznin olan doğrudan medya bağlantılarını kolayca kaydet. Linko, bağlantının türünü kontrol eder ve uygun yöntemi gösterir.</p>
+ <form id="link-form" class="tool-card">
+  <label class="sr" for="media-url">Medya bağlantısı</label>
+  <div class="input-row"><span class="chain">↗</span><input id="media-url" type="url" placeholder="Medya bağlantısını buraya yapıştır..." required autocomplete="url"><button type="button" id="paste" class="paste">Yapıştır</button></div>
+  <button class="primary" type="submit">Bağlantıyı kontrol et <span>→</span></button>
+  <div class="micro">✦ Bağlantı kontrolü cihazında yapılır. Hesap şifresi istemeyiz.</div>
+ </form>
+ <section id="result" class="result" hidden aria-live="polite">
+  <div class="result-symbol" id="result-symbol">✓</div><div class="result-text"><strong id="result-title"></strong><p id="result-desc"></p><div id="result-actions"></div></div><button id="dismiss" class="dismiss" aria-label="Kapat">×</button>
+ </section>
+ <div class="platforms" id="supported"><small>BAĞLANTI TANIMA DESTEĞİ</small><div><span><b class="yt">▶</b> YouTube</span><span><b class="ig">◎</b> Instagram</span><span><b>♪</b> TikTok</span><span><b>𝕏</b> X</span><span><b class="fb">f</b> Facebook</span><span><b class="file">↓</b> Doğrudan medya</span></div></div>
+</section>
+<section class="features wrap" id="how">
+ <article><div class="fi violet">⌁</div><h3>Bağlantıyı tanı</h3><p>Popüler platformların bağlantı türünü otomatik belirle.</p></article>
+ <article><div class="fi blue">↓</div><h3>İzinli dosyayı kaydet</h3><p>Doğrudan medya dosyalarını, indirme iznin varsa cihazına kaydet.</p></article>
+ <article><div class="fi mint">♡</div><h3>Güvenli ve şeffaf</h3><p>Şifre istemeyiz, gizli içeriklere erişmeye veya korumaları aşmaya çalışmayız.</p></article>
+</section>
+<section class="legal wrap"><span class="info">i</span><div><strong>Platform kuralları ve içerik hakları</strong><p>YouTube, Instagram ve TikTok bağlantılarını tanıyabiliriz; ancak bu platformlardan otomatik dosya indirme özelliği sunmuyoruz. Platformların şartları, telif hakları ve teknik kısıtlamaları buna izin vermeyebilir. Linko yalnızca doğrudan erişilebilir medya dosyalarında ve indirme hakkın bulunduğunda indirme işlemi yapar.</p></div></section>
+</main>
+<footer class="footer wrap"><a class="logo" href="/"><span class="logo-icon">L</span>linko<span class="dot">.</span></a><span>© <span id="year"></span> Linko</span><div><a href="/privacy.html">Gizlilik</a><a href="/terms.html">Kullanım koşulları</a><a href="mailto:hello@linko.example">İletişim</a></div></footer>
+<script src="/app.js"></script>
+</body></html>

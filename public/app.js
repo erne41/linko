@@ -1,59 +1,10 @@
-const form = document.querySelector("#link-form");
-const urlInput = document.querySelector("#video-url");
-const result = document.querySelector("#result-card");
-const resultTitle = document.querySelector("#result-title");
-const resultMessage = document.querySelector("#result-message");
-const resultIcon = document.querySelector("#result-icon");
-
-function identifyPlatform(raw) {
-  let parsed;
-  try { parsed = new URL(raw); } catch { return null; }
-  const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
-  if (host === "youtu.be" || host.endsWith("youtube.com") || host.endsWith("youtube-nocookie.com")) return "YouTube";
-  if (host === "tiktok.com" || host.endsWith(".tiktok.com")) return "TikTok";
-  if (host === "instagram.com" || host.endsWith(".instagram.com")) return "Instagram";
-  if (host === "x.com" || host === "twitter.com" || host.endsWith(".x.com")) return "X";
-  if (host === "facebook.com" || host.endsWith(".facebook.com") || host === "fb.watch") return "Facebook";
-  return "Bilinmeyen platform";
-}
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const value = urlInput.value.trim();
-  let parsed;
-  try { parsed = new URL(value); } catch { parsed = null; }
-  if (!parsed || !["http:", "https:"].includes(parsed.protocol)) {
-    result.hidden = false;
-    resultTitle.textContent = "Geçerli bir bağlantı değil";
-    resultMessage.textContent = "Lütfen https:// ile başlayan tam bir video bağlantısı yapıştır.";
-    resultIcon.textContent = "!";
-    result.style.background = "#302022";
-    return;
-  }
-  const platform = identifyPlatform(value);
-  result.hidden = false;
-  result.style.background = "";
-  resultIcon.textContent = platform === "Bilinmeyen platform" ? "?" : "✓";
-  resultTitle.textContent = platform === "Bilinmeyen platform" ? "Bu platform henüz tanınmıyor" : `${platform} bağlantısı algılandı`;
-  resultMessage.textContent = platform === "Bilinmeyen platform"
-    ? "Şimdilik YouTube, TikTok, Instagram ve X bağlantılarını tanıyoruz."
-    : "Bağlantı formatı tanındı. Bu ilk sürüm henüz dosya indirme işlemi yapmıyor.";
-});
-
-document.querySelector("#paste-btn").addEventListener("click", async () => {
-  try {
-    const text = await navigator.clipboard.readText();
-    if (text) { urlInput.value = text; urlInput.focus(); }
-    else { urlInput.focus(); }
-  } catch {
-    urlInput.focus();
-    urlInput.placeholder = "Ctrl + V ile bağlantını yapıştır";
-  }
-});
-
-document.querySelector("#clear-btn").addEventListener("click", () => {
-  result.hidden = true;
-  urlInput.value = "";
-  urlInput.focus();
-});
-document.querySelector("#year").textContent = new Date().getFullYear();
+const $=s=>document.querySelector(s);
+const form=$("#link-form"), input=$("#media-url"), result=$("#result"), title=$("#result-title"), desc=$("#result-desc"), actions=$("#result-actions"), symbol=$("#result-symbol");
+function getPlatform(value){let u;try{u=new URL(value)}catch{return null}if(!["http:","https:"].includes(u.protocol))return null;let h=u.hostname.toLowerCase().replace(/^www\./,"");if(h==="youtu.be"||h==="youtube.com"||h.endsWith(".youtube.com"))return "YouTube";if(h==="tiktok.com"||h.endsWith(".tiktok.com"))return "TikTok";if(h==="instagram.com"||h.endsWith(".instagram.com"))return "Instagram";if(h==="x.com"||h==="twitter.com")return "X";if(h==="facebook.com"||h.endsWith(".facebook.com")||h==="fb.watch")return "Facebook";return "Bilinmeyen site"}
+function isDirectMedia(u){return /\.(mp4|webm|mov|m4v|mp3|m4a|wav|ogg|oga)(?:$)/i.test(u.pathname)}
+form.addEventListener("submit",e=>{e.preventDefault();const raw=input.value.trim();let u;try{u=new URL(raw)}catch{u=null}result.hidden=false;actions.innerHTML="";symbol.textContent="✓";if(!u||!["http:","https:"].includes(u.protocol)){title.textContent="Geçerli bir bağlantı gir";desc.textContent="https:// ile başlayan tam bir bağlantı yapıştır.";return}
+const platform=getPlatform(raw);
+if(platform&&platform!=="Bilinmeyen site"){title.textContent=platform+" bağlantısı algılandı";desc.textContent="Bu platformun bağlantısını tanıyabiliyoruz; ancak platform kuralları ve teknik kısıtlamalar nedeniyle buradan otomatik video dosyası indirmiyoruz. İçerik sana aitse platformun kendi indirme veya dışa aktarma araçlarını kullanabilirsin.";const a=document.createElement("a");a.className="action-link";a.href=raw;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Bağlantıyı platformda aç ↗";actions.append(a);return}
+if(isDirectMedia(u)){title.textContent="Doğrudan medya dosyası bağlantısı";desc.textContent="Dosya bağlantısı algılandı. İndirme hakkın olduğundan emin olduktan sonra dosyayı açabilirsin.";const a=document.createElement("a");a.className="action-link";a.href=raw;a.target="_blank";a.rel="noopener noreferrer";a.download="";a.textContent="Medya dosyasını aç / kaydet ↓";actions.append(a);return}
+title.textContent="Bağlantı algılandı";desc.textContent="Bu adres tanınan bir sosyal platform veya doğrudan medya dosyası değil. Şu anda desteklenen dosya uzantıları: MP4, WEBM, MOV, M4V, MP3, M4A, WAV ve OGG."});
+$("#paste").addEventListener("click",async()=>{try{input.value=await navigator.clipboard.readText();input.focus()}catch{input.focus();input.placeholder="Ctrl + V ile bağlantını yapıştır"}});$("#dismiss").addEventListener("click",()=>{result.hidden=true;input.value=""});$("#year").textContent=new Date().getFullYear();
